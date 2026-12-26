@@ -1,0 +1,40 @@
+seed: 42
+target_model: "Qwen/Qwen2.5-3B-Instruct"
+draft_model: "Qwen/Qwen2.5-0.5B-Instruct"
+context_lengths: [1024, 2048, 4096]
+needle_depths: [0.2, 0.5, 0.8]
+gamma: 4
+max_new_tokens: 48
+n_sinks: 16
+obs_window: 32
+int4_group_size: 32
+prefill_chunk_size: 512
+policies:
+  - name: "AR_Full_FP16"
+    mode: "ar"
+    kv_policy: "full_fp16"
+    keep_ratio: 1.0
+  - name: "SpecDec_Full_FP16"
+    mode: "spec"
+    kv_policy: "full_fp16"
+    keep_ratio: 1.0
+  - name: "SpecDec_SinkWin_50"
+    mode: "spec"
+    kv_policy: "sink_window"
+    keep_ratio: 0.50
+  - name: "SpecDec_SinkWin_25"
+    mode: "spec"
+    kv_policy: "sink_window"
+    keep_ratio: 0.25
+  - name: "SpecDec_SnapKV_50"
+    mode: "spec"
+    kv_policy: "snapkv"
+    keep_ratio: 0.50
+  - name: "SpecDec_SnapKV_25"
+    mode: "spec"
+    kv_policy: "snapkv"
+    keep_ratio: 0.25
+  - name: "SpecDec_INT4_KV"
+    mode: "spec"
+    kv_policy: "int4_kv"
+    keep_ratio: 1.0
